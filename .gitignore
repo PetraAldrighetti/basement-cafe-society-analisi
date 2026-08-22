@@ -1,0 +1,22 @@
+# Ambienti virtuali
+.venv/
+.venv312/
+
+# Chiave API - non deve mai finire online
+.env
+
+# File audio (troppo pesanti, non sono codice né risultati)
+*.mp3
+
+# Script del tentativo abbandonato (sottotitoli YouTube)
+scarica_trascrizioni.py
+pulisci_trascrizioni.py
+
+# File temporanei Python
+__pycache__/
+*.pyc
+# File minori non parte della pipeline finale
+prova.py
+test_api.py
+trova_turni_orfani.py
+trascrizioni_dibattiti.xlsx

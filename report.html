@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Basement Café Society — Analisi linguistica dei dibattiti</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.6;
+    color: #222; }
+h1 { color: #4a1a5c; }
+h2 { color: #4a1a5c; border-bottom: 2px solid #eee; padding-bottom: 0.3em;
+    margin-top: 2.5em; }
+h3 { color: #333; margin-top: 1.5em; }
+img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; margin: 1em 0; }
+.didascalia { font-size: 0.9em; color: #555; margin-top: -0.5em; margin-bottom: 1.5em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 0.6em; text-align: left; }
+th { background: #f4f0f7; }
+.nota { background: #fff8e1; border-left: 4px solid #f0c33c; padding: 0.8em 1em;
+    margin: 1em 0; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<h1>Basement Café Society — Analisi linguistica dei dibattiti</h1>
+<p>Studio su 3 episodi del format, con l'obiettivo di analizzare il rapporto
+fra tema del dibattito, caratteristiche linguistiche e riconoscibilità
+dello schieramento argomentativo dei partecipanti. I dati sono stati
+raccolti tramite trascrizione automatica dell'audio, annotati manualmente
+per speaker e tipo di intervento, e analizzati con metodi sia puramente
+quantitativi sia assistiti da un modello linguistico (Claude, via API).</p>
+
+<h2>Numeri principali</h2>
+<table>
+<tr><th>Turni di dibattito analizzati (Blocco A)</th><td>342</td></tr>
+<tr><th>Partecipanti distinti coinvolti</th><td>25</td></tr>
+<tr><th>Turni annotati con strategia argomentativa (Blocco B)</th><td>261</td></tr>
+<tr><th>Accuratezza classificazione cieca (Blocco C)</th><td>20/24 (83.3%)</td></tr>
+<tr><th>Motivazioni con riferimento a una metrica, confermate dai dati</th><td>4/8 (50%) — campione esplorativo</td></tr>
+</table>
+
+<h2>Blocco A — Analisi linguistica quantitativa</h2>
+<p>Metriche calcolate direttamente sul testo (lunghezza dei turni,
+negazioni, pronomi, connettivi oppositivi, intensificatori, marcatori
+di certezza/incertezza), confrontate per tema, per fazione e per singolo
+partecipante.</p>
+<img src="grafico_per_tema.png" alt="Metriche linguistiche a confronto fra i 3 temi del dibattito.">
+<p class="didascalia">Metriche linguistiche a confronto fra i 3 temi del dibattito.</p>
+<img src="grafico_per_fazione.png" alt="Metriche linguistiche a confronto fra le fazioni, dentro ciascun dibattito.">
+<p class="didascalia">Metriche linguistiche a confronto fra le fazioni, dentro ciascun dibattito.</p>
+<img src="grafico_per_speaker_dibattito1.png" alt="Metriche per singolo partecipante — dibattito 1.">
+<p class="didascalia">Metriche per singolo partecipante — dibattito 1.</p>
+<img src="grafico_per_speaker_dibattito2.png" alt="Metriche per singolo partecipante — dibattito 2.">
+<p class="didascalia">Metriche per singolo partecipante — dibattito 2.</p>
+<img src="grafico_per_speaker_dibattito3.png" alt="Metriche per singolo partecipante — dibattito 3.">
+<p class="didascalia">Metriche per singolo partecipante — dibattito 3.</p>
+<img src="grafico_riprese_per_fazione.png" alt="Riprese rapide di parola per fazione (proxy di botta-e-risposta/interruzione).">
+<p class="didascalia">Riprese rapide di parola per fazione (proxy di botta-e-risposta/interruzione).</p>
+
+<h2>Blocco B — Strategie argomentative (annotazione via LLM)</h2>
+<p>Ogni turno di parola sostanzioso è stato classificato secondo la
+strategia argomentativa prevalente (esperienza personale, dato/fatto,
+analogia, appello a valori, domanda retorica, confutazione, ecc.),
+consentendo fino a due strategie per turno quando il testo le combina
+davvero.</p>
+<img src="grafico_per_strategia.png" alt="Metriche linguistiche associate a ciascuna strategia argomentativa annotata dall'LLM.">
+<p class="didascalia">Metriche linguistiche associate a ciascuna strategia argomentativa annotata dall'LLM.</p>
+
+<h2>Blocco C — Classificazione cieca dello schieramento</h2>
+<p>Per ciascun partecipante, tutti i suoi interventi sono stati uniti,
+anonimizzati (nome sostituito da un'etichetta neutra), e forniti al
+modello, a cui è stato chiesto di prevedere lo schieramento
+esclusivamente dal linguaggio, senza conoscere l'identità della persona
+né la sua posizione reale. Solo dopo la previsione, il risultato è stato
+confrontato con lo schieramento reale.</p>
+<img src="grafico_accuracy_per_episodio.png" alt="Accuratezza della classificazione cieca dello schieramento, per episodio (ogni pallino è un partecipante).">
+<p class="didascalia">Accuratezza della classificazione cieca dello schieramento, per episodio (ogni pallino è un partecipante).</p>
+<img src="grafico_decisivita_vs_correttezza.png" alt="Decisività del linguaggio nelle previsioni corrette rispetto a quelle sbagliate.">
+<p class="didascalia">Decisività del linguaggio nelle previsioni corrette rispetto a quelle sbagliate.</p>
+<img src="grafico_parole_vs_correttezza.png" alt="Quantità di testo disponibile per partecipante, nelle previsioni corrette rispetto a quelle sbagliate.">
+<p class="didascalia">Quantità di testo disponibile per partecipante, nelle previsioni corrette rispetto a quelle sbagliate.</p>
+<img src="grafico_esplorativo_decisivita_parole.png" alt="Grafico esplorativo: decisività e quantità di testo osservate insieme.">
+<p class="didascalia">Grafico esplorativo: decisività e quantità di testo osservate insieme.</p>
+
+<h2>Verifica aggiuntiva — strategie argomentative negli errori</h2>
+<p>Ipotesi iniziale, nata dalla lettura di un singolo caso: i partecipanti
+classificati erroneamente usano più spesso argomentazioni concessive.
+Verificata sull'intero corpus, l'ipotesi non è confermata in modo netto:
+il segnale più forte riguarda invece "esperienza personale" e
+"generalizzazione", non la concessione presa da sola.</p>
+<table>
+<tr><th>Strategia argomentativa</th><th>% turni — previsioni sbagliate</th><th>% turni — previsioni corrette</th></tr>
+<tr><td>esperienza personale</td><td>42.2%</td><td>16.6%</td></tr>
+<tr><td>confutazione</td><td>35.2%</td><td>21.7%</td></tr>
+<tr><td>generalizzazione</td><td>28.6%</td><td>11.7%</td></tr>
+<tr><td>domanda retorica</td><td>20.0%</td><td>19.8%</td></tr>
+<tr><td>concessione</td><td>18.3%</td><td>15.9%</td></tr>
+<tr><td>appello a valori o principi</td><td>17.0%</td><td>22.8%</td></tr>
+<tr><td>affermazione personale</td><td>14.8%</td><td>22.4%</td></tr>
+<tr><td>altro</td><td>14.3%</td><td>0.0%</td></tr>
+<tr><td>analogia</td><td>13.7%</td><td>10.9%</td></tr>
+<tr><td>definizione</td><td>13.3%</td><td>10.8%</td></tr>
+<tr><td>dato o fatto</td><td>10.0%</td><td>14.9%</td></tr>
+</table>
+
+<div class="nota">
+<strong>Nota metodologica.</strong> I pattern individuati negli errori
+di classificazione (Blocco C) sono basati su un numero contenuto di casi
+(24 partecipanti, 4 errori) e vanno considerati come ipotesi plausibili
+supportate dai dati, non come conclusioni statisticamente generalizzabili.
+Il confronto fra motivazioni testuali del modello e metriche quantitative
+è esplorativo (solo 8 casi confrontabili) e non conclusivo.
+</div>
+
+<hr>
+<p style="font-size: 0.85em; color: #777;">
+Report generato automaticamente da <code>componi_report.py</code>.
+Progetto per il corso Tecnologie dei dati e del linguaggio.
+</p>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+episodio,speaker,corretto,metrica_menzionata,valore_partecipante,media_corpus,motivazione_supportata_dai_dati
+dibattito1,Alice Campagna,True,intensificatori,0.21,0.46,False
+dibattito1,Leonardo Ciaramelli,True,intensificatori,0.48,0.46,True
+dibattito2,Nicola Camporiondo,True,negazioni,3.17,3.32,False
+dibattito3,Andrea Borello,True,negazioni,3.52,3.32,True
+dibattito3,Andrea Limonta,True,intensificatori,0.22,0.46,False
+dibattito3,Dalia Smeraldi,True,negazioni,2.7,3.32,False
+dibattito3,Giorgio Midulla,True,intensificatori,0.53,0.46,True
+dibattito3,Massimo Salvati,True,intensificatori,0.48,0.46,True
